@@ -28,7 +28,7 @@ theme:
       scheme: gofs
       primary: custom
       accent: custom
-  name: material
+  name: materialx
   font:
     text: Mulish
     code: SF Mono

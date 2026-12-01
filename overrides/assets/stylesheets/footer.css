@@ -1,5 +1,6 @@
 .md-footer-meta {
     background-color: var(--md-primary-bg-color);
+    color: #fff !important;
     height: 131px;
 }
 
@@ -17,6 +18,7 @@
 }
 
 .md-footer-copyright c {
+    color: #fff !important;
     font-size: 20px;
     font-weight: 400;
     line-height: 28px;
@@ -32,8 +34,13 @@
     gap: 30px;
 }
 
+.md-footer-meta .md-social__link {
+    color: hsla(0, 0%, 100%, 0.7) !important;
+}
+
 .md-social__link svg {
     max-height: none;
+    fill: currentcolor !important;
 }
 
 @media screen and (max-width:900px) {
@@ -63,4 +70,3 @@
         padding: 0 30px;
     }
 }
-

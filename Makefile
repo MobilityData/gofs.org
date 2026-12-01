@@ -6,14 +6,16 @@ clean:
 	rm -Rf $(BUILD_DIR)
 
 setup:
+	pip3 install --upgrade pip && \
 	pip3 install --force-reinstall -r requirements.txt && \
-	pip3 install --upgrade --force-reinstall mkdocs-material
+	pip3 install --upgrade --force-reinstall properdocs && \
+	pip3 install --upgrade --force-reinstall mkdocs-materialx
 
 serve:
 	make clean
-	@echo "Serving MkDocs site..."
-	@trap 'echo "Stopping MkDocs server..."; pkill -f "mkdocs serve"' SIGINT SIGTERM; \
-	mkdocs serve --dev-addr 127.0.0.1:8000 --config-file config/en/mkdocs.yml & \
+	@echo "Serving ProperDocs site..."
+	@trap 'echo "Stopping ProperDocs server..."; pkill -f "properdocs serve"' SIGINT SIGTERM; \
+	properdocs serve --dev-addr 127.0.0.1:8000 --config-file config/en/properdocs.yml & \
 	wait
 
 build:
@@ -23,10 +25,13 @@ build:
 	mkdir -p $(BUILD_DIR)
 	@echo ""
 	@echo "$(SEPARATOR)"
-	@echo "Building MkDocs sites..."
+	@echo "Building ProperDocs sites..."
 	$(foreach lang, $(LANGUAGES), \
 	    echo ""; \
 	    echo "$(SEPARATOR)"; \
 		echo "Building $(lang)..."; \
-		mkdocs build -f config/$(lang)/mkdocs.yml --clean; \
+		properdocs build -f config/$(lang)/properdocs.yml --clean; \
 	)
+
+killserve:
+	pkill -f "properdocs serve"

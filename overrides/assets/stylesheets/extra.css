@@ -117,6 +117,10 @@
   font-size: 180%;
 }
 
+.md-typeset h2 {
+  font-weight: 400;
+}
+
 /* title font weight */
 .md-ellipsis {
   font-weight: normal;
