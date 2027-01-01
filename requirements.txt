@@ -13,9 +13,9 @@ mkdocs-embed-external-markdown==3.0.2
 mkdocs-rss-plugin==1.20.0
 mkdocs-document-dates==3.9.0
 packaging==26.4
-pyparsing==3.3.3
+pyparsing==3.3.4
 python-dateutil>=4.0.0
-pyyaml==6.0.4
+pyyaml==6.0.5
 pyyaml_env_tag==1.1
 six==1.17.0
 watchdog==7.1.1
